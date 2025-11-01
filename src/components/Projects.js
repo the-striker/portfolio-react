@@ -1,26 +1,56 @@
 import React from "react";
 
-export default function Projects() {
-  const projects = [
-    { name: "Cloud File Storage System", desc: "Built using Java Spring Boot and AWS S3" },
-    { name: "Plagiarism Detector", desc: "Distributed system built with Apache Solr" },
-    { name: "NewsPoint", desc: "News summarizer + fake news detector using Python + Java" },
-  ];
+const PROJECTS = [
+  {
+    name: "NewsPoint",
+    desc: "AI-powered news summarizer + fake-news detector. Centralizes news aggregation and summarization.",
+    link: "https://github.com/the-striker/NewsPoint",
+  },
+  {
+    name: "API Gateway Project",
+    desc: "Built an API Gateway for routing and securing services (Java + Spring + NGINX + OAuth ideas).",
+    link: "https://github.com/the-striker/api-gateway-project",
+  },
+  {
+    name: "AWS Image Pipeline",
+    desc: "Serverless image processing pipeline: S3 upload → Lambda resize → optimized storage.",
+    link: "https://github.com/the-striker/aws-image-pipeline",
+  },
+  {
+    name: "Chatbot",
+    desc: "Interactive chatbot using React + GraphQL for messaging simulations and simple dialogs.",
+    link: "https://github.com/the-striker/ChatBot",
+  },
+  {
+    name: "Spring Boot/EarlyDemos",
+    desc: "Spring Boot projects for exploring REST, persistence, and security basics.",
+    link: "https://github.com/the-striker/SpringBoot-EarlyDays",
+  },
+  {
+    name: "Striver2ZinJava",
+    desc: "Experimental Java project with algorithm practice and micro-services ideas.",
+    link: "https://github.com/the-striker/StriverA2ZinJava",
+  },
+];
 
+export default function Projects() {
   return (
-    <section style={styles.section}>
-      <h2>Projects</h2>
-      {projects.map((p, i) => (
-        <div key={i} style={styles.card}>
-          <h3>{p.name}</h3>
-          <p>{p.desc}</p>
+    <section id="projects" className="section">
+      <div className="section-inner">
+        <h2 className="section-title">Projects</h2>
+
+        <div className="projects-grid">
+          {PROJECTS.map((p, i) => (
+            <div className="project-card" key={i}>
+              <h3 className="project-name">{p.name}</h3>
+              <p className="project-desc">{p.desc}</p>
+              <div className="project-actions">
+                <a className="btn small" href={p.link} target="_blank" rel="noreferrer">GitHub</a>
+              </div>
+            </div>
+          ))}
         </div>
-      ))}
+      </div>
     </section>
   );
 }
-
-const styles = {
-  section: { padding: "60px 20px", backgroundColor: "#f8f8f8", textAlign: "center" },
-  card: { margin: "15px auto", padding: "20px", border: "1px solid #ddd", width: "60%", borderRadius: "8px" },
-};

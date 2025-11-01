@@ -1,20 +1,25 @@
-// src/App.js
 import React from "react";
-import "./index.css";
-import Home from "./components/Home";
-import About from "./components/About";
+import Header from "./components/Header";
+import Skills from "./components/Skills";
+import Experience from "./components/Experience";
+import Education from "./components/Education";
 import Projects from "./components/Projects";
-import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import "./index.css";
 
-function App() {
+export default function App() {
   return (
     <>
-      <Home />
-      <About />
-      <Projects />
-      <Contact />
+      <div className="site">
+        <Header />
+        <main className="container">
+          <Skills />
+          <Experience />
+          <Education />
+          <Projects />
+        </main>
+        <Footer />
+      </div>
     </>
   );
 }
-
-export default App;
